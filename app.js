@@ -33,7 +33,7 @@ const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] 
 // ---------- ギャラリー（事前計算済みJSONを読むだけ） ----------
 async function loadGallery() {
   if (gallery.length) return;
-  const res = await fetch("./gallery.json", { cache: "force-cache" });
+  const res = await fetch("./gallery.json", { cache: "no-cache" });
   if (!res.ok) throw new Error("作品データを読み込めませんでした");
   const data = await res.json();
   gallery = data.map((g) => ({ ...g, emb: normalize(new Float32Array(g.emb)) }));
